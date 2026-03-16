@@ -1,26 +1,40 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+
+  --color-primary: #5B5BD6;
+  --color-primary-light: #8B8BFF;
+  --color-accent: #E07B54;
+  --color-accent-light: #F4A07A;
+  --color-bg: #0A0A14;
+  --color-bg-card: rgba(255,255,255,0.04);
+  --color-border: rgba(255,255,255,0.08);
+  --color-muted: rgba(255,255,255,0.5);
+  --color-text: #FFFFFF;
+  --color-dark: #0A0A14;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow: hidden; height: 100%; background: #0A0A14; }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes ctaPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(91,91,214,0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(91,91,214,0); }
+}
+.animate-cta-pulse { animation: ctaPulse 2s ease-in-out infinite; }
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1) translate(0, 0); opacity: 0.5; }
+  33% { transform: scale(1.05) translate(20px, -15px); opacity: 0.65; }
+  66% { transform: scale(0.97) translate(-10px, 10px); opacity: 0.45; }
+}
+.animate-breathe { animation: breathe 8s ease-in-out infinite; }
+.animate-breathe-slow { animation: breathe 12s ease-in-out infinite 2s; }
+.animate-breathe-slower { animation: breathe 16s ease-in-out infinite 4s; }
+
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
 }
